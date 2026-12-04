@@ -1,4 +1,8 @@
-# Capstone Project Proposal: SynQ
+# SynQ — Work Together. Grow Together.
+
+![SynQ — Work Together. Grow Together.](SynQ_%20Together%20We%20Grow.png)
+
+**SynQ** is an academic team collaboration workspace for managing projects, tasks, evidence, and contribution records.
 
 ## 1. Squad Roster & Mandatory Role Matrix
 
@@ -17,25 +21,41 @@ University students often face major challenges when collaborating on group proj
 
 ---
 
-## 3. Target Users (2–3 Personas)
+## 3. Project Scope (MVP)
 
-- **University Students:** Need a clear view of their assigned tasks, deadlines, and a simple way to upload deliverables/links as proof of their contribution.
-- **Student Team Leaders:** Need to organize projects, assign tasks with clear deadlines, review submitted work, and balance workload across team members.
-- **Instructors / Teaching Assistants:** Need visibility into overall team progress and documented, evidence-backed contribution logs to grade students fairly.
+SynQ focuses on academic team projects. The MVP will allow teams to:
 
----
+- Create and manage projects, team members, and project goals.
+- Break projects into tasks, assign owners and deadlines, and track task status.
+- Submit evidence for completed work, such as uploaded files or links.
+- Review submitted evidence and maintain contribution logs tied to tasks and submissions.
+- Monitor project progress and team workload in one shared workspace.
 
-## 4. Core MVP Features (20-Week Roadmap)
-
-1. **Feature 1 (UI & Layout):** Responsive multi-page workspace (`index.html`, `dashboard.html`, `details.html`) featuring a clean Kanban board (`To Do`, `In Progress`, `Review`, `Done`) and project progress overview.
-2. **Feature 2 (Interactive State & Storage):** Dynamic client-side task filtering, status updates, deadline alerts, and workload distribution tracking using JS DOM manipulation and `localStorage`.
-3. **Feature 3 (CRUD & Backend API):** Full Create, Read, Update, and Delete operations for projects, tasks, evidence uploads (files/PR links), and automated student contribution logs.
-4. **Feature 4 (Authentication & Roles):** Role-based access control separating views and permissions for Students, Team Leaders (approval/revision rights), and Instructors/TAs.
+The MVP does **not** include a campus event directory, event bookmarks, or club organizer tools.
 
 ---
 
-## 5. Initial Page & Component Map
+## 4. Target Users (2–3 Personas)
 
-- `index.html` — **Landing Page & Value Proposition:** Project introduction, role-based Login/Register forms, and join-project-by-code entry *(Owner: Sohila — UI/UX & Rahma — Auth)*.
-- `dashboard.html` — **Main Interactive Workspace:** Active projects list, interactive Kanban task board, deadline indicators, and team workload summary *(Owner: Jana — Frontend State & Logic)*.
-- `details.html` — **Item Inspection / Form Submission View:** Detailed task view, evidence upload form (files/links), leader review/approval controls, and student contribution log table *(Owner: Rahma — Data/CRUD & Shimaa — QA)*.
+- **University Students:** Need to see assigned tasks and deadlines, submit evidence, and have their work recorded.
+- **Student Team Leaders:** Need to organize projects, assign and review tasks, and understand team workload.
+- **Instructors / Teaching Assistants:** Need visibility into project progress and evidence-backed contribution records to support fair evaluation.
+
+---
+
+## 5. Core MVP Features (20-Week Roadmap)
+
+1. **UI & Layout:** Responsive multi-page workspace with a project overview and Kanban task board (`To Do`, `In Progress`, `Review`, `Done`).
+2. **Interactive State & Storage:** Task filtering, status updates, deadline alerts, and workload tracking using JavaScript and `localStorage`.
+3. **Project and Task Management:** Create, read, update, and delete projects and tasks; associate evidence (files or links) and contribution records with tasks.
+4. **Authentication & Roles:** Role-based access for students, team leaders, and instructors/TAs, including review and approval permissions.
+
+## 6. Initial Page & Component Map
+
+This is the **initial planned map** for the MVP. The current HTML pages are scaffolds; the components and interactions below are planned work, not claims that they are already implemented.
+
+| Page | Purpose | Initial components | Primary ownership |
+| :--- | :--- | :--- | :--- |
+| `index.html` | Introduce SynQ and help users enter a workspace. | Project introduction, sign-in/register forms, join-project-by-code form. | Sohila — UI/UX; Rahma — auth/data |
+| `dashboard.html` | Show team projects and provide a project-level progress view. | Project list, project summary/progress, Kanban task board, deadline indicators, workload summary. | Jana — frontend state & logic |
+| `details.html` | Track an individual task and its submitted work. | Task details, evidence upload/link form, review controls, contribution log. | Rahma — data/CRUD; Shimaa — QA |
