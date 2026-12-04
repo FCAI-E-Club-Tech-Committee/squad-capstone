@@ -10,8 +10,8 @@
 | :--- | :--- | :--- | :--- |
 | Sohila Ahmed | `@sohilaswilam520`| Product & UI/UX Lead | Wireframes, Semantic HTML, Responsive CSS |
 | Jana Farid | `@Jana13555 · she/her` | Frontend State & Logic Lead | JS DOM/Events, localStorage, Client State |
-| Rahma | `@rahma-cmd` | Backend & Data Lead | Data Modeling, JSON Schemas, Future API & DB |
-| Shimaa | `@shimaa-2007` | Git & QA Release Lead | Repo Governance, Branch Protection, PR Reviews |
+| Rahma Ahmed| `@rahma-cmd` | Backend & Data Lead | Data Modeling, JSON Schemas, Future API & DB |
+| Shimaa Aboelela | `@shimaa-2007` | Git & QA Release Lead | Repo Governance, Branch Protection, PR Reviews |
 
 ---
 
