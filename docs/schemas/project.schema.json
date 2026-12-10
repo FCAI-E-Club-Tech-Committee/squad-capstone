@@ -1,0 +1,53 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Project",
+    "description": "Represents an academic project in SynQ.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+        },
+        "description": {
+            "type": "string",
+            "maxLength": 1000
+        },
+        "goal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+        },
+        "ownerId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "deadline": {
+            "type": "string",
+            "format": "date"
+        },
+        "joinCode": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{6,10}$"
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "required": [
+        "id",
+        "name",
+        "description",
+        "goal",
+        "ownerId",
+        "deadline",
+        "joinCode",
+        "createdAt"
+    ],
+    "additionalProperties": false
+}
