@@ -105,7 +105,6 @@ export async function getCurrentUser() {
 }
 
 export function logoutUser() {
-
     localStorage.removeItem(TOKEN_KEY);
 }
 
