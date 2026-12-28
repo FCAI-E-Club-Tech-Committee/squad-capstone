@@ -1,0 +1,63 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "Rahma Ahmed",
+            "email": "rahma@example.com",
+            "role": "student",
+            "createdAt": "2026-12-28T10:00:00Z"
+        },
+        {
+            "id": 2,
+            "name": "Jana",
+            "email": "jana@example.com",
+            "role": "student",
+            "createdAt": "2026-12-28T10:00:00Z"
+        }
+    ],
+    "projects": [
+        {
+            "id": 101,
+            "name": "SynQ",
+            "description": "Academic collaboration platform",
+            "goal": "Improve team collaboration",
+            "ownerId": 1,
+            "deadline": "2027-03-20",
+            "joinCode": "SYNQ123",
+            "createdAt": "2026-12-28T10:00:00Z"
+        }
+    ],
+    "members": [
+        {
+            "id": 1,
+            "projectId": 101,
+            "userId": 1,
+            "role": "leader",
+            "joinedAt": "2026-12-28T10:00:00Z"
+        },
+        {
+            "id": 2,
+            "projectId": 101,
+            "userId": 2,
+            "role": "member",
+            "joinedAt": "2026-12-28T10:00:00Z"
+        }
+    ],
+    "tasks": [
+        {
+            "id": 501,
+            "projectId": 101,
+            "title": "Connect frontend to backend",
+            "description": "Integrate the API service",
+            "assignedTo": 2,
+            "createdBy": 1,
+            "deadline": "2027-01-10",
+            "status": "todo",
+            "createdAt": "2026-12-28T10:00:00Z",
+            "updatedAt": "2026-12-28T10:00:00Z"
+        }
+    ],
+    "evidence": [],
+    "reviews": [],
+    "contributions": []
+}
