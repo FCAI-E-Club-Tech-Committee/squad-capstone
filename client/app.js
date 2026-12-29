@@ -1,75 +1,16 @@
 /**
- * SynQ UI Controller — Week 8 Product & UI/UX Lead
- * Includes a temporary Mock API layer so the UI is 100% functional
- * (Create, Read, Update, Delete + Loading/Empty/Success/Error states)
- * without being blocked by the backend.
+ * SynQ UI Controller — Live API Integration
+ * Connected to apiService.js (Create, Read, Update, Delete + Loading/Empty/Success/Error states)
  */
+import {
+  getProjectTasks,
+  createTask,
+  updateTask,
+  deleteTask
+} from "./services/apiService.js"; // تأكدي من مسار الملف لو مش جوه فولدر services
 
-const MockAPI = {
-  delay: (ms = 600) => new Promise((resolve) => setTimeout(resolve, ms)),
-  tasks: [
-    {
-      id: "task-1",
-      title: "Design Database ERD Schema",
-      priority: "HIGH",
-      owner: "Rahma",
-      dueDate: "2026-12-10",
-      completed: true
-    },
-    {
-      id: "task-2",
-      title: "Build Responsive Project Cards",
-      priority: "MEDIUM",
-      owner: "Sohila",
-      dueDate: "2026-12-15",
-      completed: false
-    },
-    {
-      id: "task-3",
-      title: "Integrate GitHub Commit Evidence API",
-      priority: "HIGH",
-      owner: "Jana",
-      dueDate: "2026-12-20",
-      completed: false
-    }
-  ],
-
-  async getTasks(simulateError = false) {
-    await this.delay(500);
-    if (simulateError) {
-      throw new Error("API 404: Deliverables endpoint unreachable.");
-    }
-    return [...this.tasks];
-  },
-
-  async createTask(payload) {
-    await this.delay(400);
-    const newTask = {
-      id: `task-${Date.now()}`,
-      title: payload.title,
-      priority: payload.priority,
-      owner: payload.owner,
-      dueDate: payload.dueDate,
-      completed: false
-    };
-    this.tasks.unshift(newTask);
-    return newTask;
-  },
-
-  async updateTask(id, updates) {
-    await this.delay(350);
-    const idx = this.tasks.findIndex((t) => t.id === id);
-    if (idx === -1) throw new Error("Task not found.");
-    this.tasks[idx] = { ...this.tasks[idx], ...updates };
-    return this.tasks[idx];
-  },
-
-  async deleteTask(id) {
-    await this.delay(350);
-    this.tasks = this.tasks.filter((t) => t.id !== id);
-    return true;
-  }
-};
+// Project ID الافتراضي (عدّليه لو مشروعك ليه ID مختلف في الداتابيز)
+const DEFAULT_PROJECT_ID = "proj-1";
 
 document.addEventListener("DOMContentLoaded", () => {
   // DOM Elements
@@ -134,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateProgress(tasks) {
     const total = tasks.length;
-    const done = tasks.filter((t) => t.completed).length;
+    const done = tasks.filter((t) => t.completed || t.status === "COMPLETED").length;
     const pct = total === 0 ? 0 : Math.round((done / total) * 100);
     completionPercent.textContent = `${pct}%`;
     completionBar.value = pct;
@@ -143,6 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function formatDate(dateStr) {
+    if (!dateStr) return "";
     const d = new Date(`${dateStr}T00:00:00`);
     if (Number.isNaN(d.getTime())) return dateStr;
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -158,17 +100,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     tasks.forEach((task) => {
+      const isDone = Boolean(task.completed || task.status === "COMPLETED");
       const li = document.createElement("li");
       li.className = "task-row";
       li.innerHTML = `
         <div class="task-row__left">
-          <input type="checkbox" id="chk-${task.id}" class="task-check" ${task.completed ? "checked" : ""}>
+          <input type="checkbox" id="chk-${task.id}" class="task-check" ${isDone ? "checked" : ""}>
           <label for="chk-${task.id}" class="task-name">${task.title}</label>
         </div>
         <div class="task-row__right">
-          <span class="prio-tag ${task.priority === "HIGH" ? "prio--high" : "prio--medium"}">${task.priority}</span>
-          <span class="task-owner">${task.owner}</span>
-          <time class="task-due" datetime="${task.dueDate}">${formatDate(task.dueDate)}</time>
+          <span class="prio-tag ${task.priority === "HIGH" ? "prio--high" : "prio--medium"}">${task.priority || "MEDIUM"}</span>
+          <span class="task-owner">${task.owner || task.assignedTo || "Unassigned"}</span>
+          <time class="task-due" datetime="${task.dueDate || ""}">${formatDate(task.dueDate)}</time>
           <div class="task-actions">
             <button type="button" class="btn-icon" data-action="edit" data-id="${task.id}">Edit</button>
             <button type="button" class="btn-icon btn-icon--danger" data-action="delete" data-id="${task.id}">Delete</button>
@@ -181,14 +124,17 @@ document.addEventListener("DOMContentLoaded", () => {
       checkbox.addEventListener("change", async () => {
         checkbox.disabled = true;
         try {
-          const updated = await MockAPI.updateTask(task.id, { completed: checkbox.checked });
+          const updated = await updateTask(task.id, {
+            completed: checkbox.checked,
+            status: checkbox.checked ? "COMPLETED" : "PENDING"
+          });
           const idx = currentTasks.findIndex((t) => t.id === task.id);
-          if (idx !== -1) currentTasks[idx] = updated;
+          if (idx !== -1) currentTasks[idx] = { ...currentTasks[idx], ...updated };
           updateProgress(currentTasks);
-          showToast(updated.completed ? "Deliverable marked complete!" : "Deliverable reopened.");
+          showToast(checkbox.checked ? "Deliverable marked complete!" : "Deliverable reopened.");
         } catch (err) {
           checkbox.checked = !checkbox.checked;
-          showToast(err.message, true);
+          showToast(err.message || "Failed to update task.", true);
         } finally {
           checkbox.disabled = false;
         }
@@ -202,13 +148,13 @@ document.addEventListener("DOMContentLoaded", () => {
       delBtn.addEventListener("click", async () => {
         delBtn.disabled = true;
         try {
-          await MockAPI.deleteTask(task.id);
+          await deleteTask(task.id);
           currentTasks = currentTasks.filter((t) => t.id !== task.id);
           renderTasks(currentTasks);
           showToast("Deliverable deleted.");
         } catch (err) {
           delBtn.disabled = false;
-          showToast(err.message, true);
+          showToast(err.message || "Failed to delete task.", true);
         }
       });
 
@@ -218,13 +164,14 @@ document.addEventListener("DOMContentLoaded", () => {
     setUIState("normal");
   }
 
-  async function loadTasks(simulateError = false) {
+  async function loadTasks() {
     setUIState("loading");
     try {
-      currentTasks = await MockAPI.getTasks(simulateError);
+      const response = await getProjectTasks(DEFAULT_PROJECT_ID);
+      currentTasks = Array.isArray(response) ? response : (response?.data || response?.tasks || []);
       renderTasks(currentTasks);
     } catch (err) {
-      setUIState("error", err.message);
+      setUIState("error", err.message || "Could not load deliverables from the server.");
     }
   }
 
@@ -234,10 +181,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (task) {
       modalTitle.textContent = "Edit Deliverable";
       idInput.value = task.id;
-      titleInput.value = task.title;
-      priorityInput.value = task.priority;
-      ownerInput.value = task.owner;
-      dueInput.value = task.dueDate;
+      titleInput.value = task.title || "";
+      priorityInput.value = task.priority || "MEDIUM";
+      ownerInput.value = task.owner || task.assignedTo || "";
+      dueInput.value = task.dueDate || "";
     } else {
       modalTitle.textContent = "Add Deliverable";
       idInput.value = "";
@@ -271,20 +218,20 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const existingId = idInput.value;
       if (existingId) {
-        const updated = await MockAPI.updateTask(existingId, payload);
+        const updated = await updateTask(existingId, payload);
         const idx = currentTasks.findIndex((t) => t.id === existingId);
-        if (idx !== -1) currentTasks[idx] = updated;
+        if (idx !== -1) currentTasks[idx] = { ...currentTasks[idx], ...(updated || payload) };
         showToast("Deliverable updated successfully!");
       } else {
-        const created = await MockAPI.createTask(payload);
-        currentTasks.unshift(created);
+        const created = await createTask(DEFAULT_PROJECT_ID, payload);
+        currentTasks.unshift(created?.data || created);
         showToast("Deliverable added successfully!");
       }
       closeModal();
       renderTasks(currentTasks);
       setActiveSwitcher("normal");
     } catch (err) {
-      showToast(err.message, true);
+      showToast(err.message || "Failed to save deliverable.", true);
     } finally {
       saveTaskBtn.disabled = false;
       saveTaskBtn.textContent = "Save Deliverable";
@@ -311,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   retryBtn.addEventListener("click", () => {
     setActiveSwitcher("normal");
-    loadTasks(false);
+    loadTasks();
   });
 
   // Initial Load
