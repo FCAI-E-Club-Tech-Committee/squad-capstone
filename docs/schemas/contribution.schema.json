@@ -1,0 +1,46 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Contribution",
+    "description": "Represents a verified student contribution in a SynQ project.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "projectId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "taskId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "userId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "evidenceId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "reviewId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "recordedAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "required": [
+        "id",
+        "projectId",
+        "taskId",
+        "userId",
+        "evidenceId",
+        "reviewId",
+        "recordedAt"
+    ],
+    "additionalProperties": false
+}

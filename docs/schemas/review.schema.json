@@ -1,0 +1,56 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Review",
+    "description": "Represents a review of submitted evidence in SynQ.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "evidenceId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "reviewedBy": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "decision": {
+            "type": "string",
+            "enum": ["approved", "revision-required"]
+        },
+        "feedback": {
+            "type": "string",
+            "maxLength": 2000
+        },
+        "reviewedAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "required": [
+        "id",
+        "evidenceId",
+        "reviewedBy",
+        "decision",
+        "reviewedAt"
+    ],
+    "if": {
+        "properties": {
+            "decision": {
+                "const": "revision-required"
+            }
+        }
+    },
+    "then": {
+        "required": ["feedback"],
+        "properties": {
+            "feedback": {
+                "minLength": 1,
+                "pattern": "\\S"
+            }
+        }
+    },
+    "additionalProperties": false
+}

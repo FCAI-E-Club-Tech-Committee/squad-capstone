@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Task",
+    "description": "Represents a task within a SynQ project.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "projectId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 150
+        },
+        "description": {
+            "type": "string",
+            "maxLength": 2000
+        },
+        "assignedTo": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "createdBy": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "deadline": {
+            "type": "string",
+            "format": "date"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "todo",
+                "in-progress",
+                "review",
+                "done"
+            ]
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "required": [
+        "id",
+        "projectId",
+        "title",
+        "description",
+        "assignedTo",
+        "createdBy",
+        "deadline",
+        "status",
+        "createdAt",
+        "updatedAt"
+    ],
+    "additionalProperties": false
+}

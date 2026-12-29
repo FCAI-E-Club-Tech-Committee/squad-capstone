@@ -1,0 +1,52 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Evidence",
+    "description": "Represents evidence submitted for a SynQ task.",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "taskId": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "submittedBy": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "type": {
+            "type": "string",
+            "enum": ["file", "link"]
+        },
+        "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 150
+        },
+        "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+        },
+        "description": {
+            "type": "string",
+            "maxLength": 1000
+        },
+        "submittedAt": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "required": [
+        "id",
+        "taskId",
+        "submittedBy",
+        "type",
+        "title",
+        "url",
+        "submittedAt"
+    ],
+    "additionalProperties": false
+}

@@ -1,0 +1,785 @@
+{
+    "info": {
+        "name": "SynQ Backend - Week 7 and Week 8",
+        "description": "CRUD, validation and error handling tests.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5000/api"
+        },
+        {
+            "key": "projectId",
+            "value": ""
+        },
+        {
+            "key": "taskId",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/health"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.collectionVariables.unset(\"projectId\");",
+                            "pm.collectionVariables.unset(\"taskId\");"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Get Projects",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Create Project",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Postman Test Project\",\n    \"description\": \"Temporary testing project\",\n    \"goal\": \"Verify backend CRUD\",\n    \"deadline\": \"2027-03-20\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 201\", function () {",
+                            "    pm.response.to.have.status(201);",
+                            "});",
+                            "if (pm.response.code === 201) {",
+                            "    pm.collectionVariables.set(\"projectId\", pm.response.json().id);",
+                            "}"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Get Project by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Update Project",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Updated Postman Project\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Invalid Project",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 400\", function () {",
+                            "    pm.response.to.have.status(400);",
+                            "});",
+                            "pm.test(\"Standard error response\", function () {",
+                            "    const data = pm.response.json();",
+                            "    pm.expect(data.error.code).to.be.a(\"string\");",
+                            "    pm.expect(data.error.message).to.be.a(\"string\");",
+                            "});"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Create Task",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}/tasks",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Postman Test Task\",\n    \"description\": \"Temporary task\",\n    \"assignedTo\": 1,\n    \"deadline\": \"2027-01-10\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 201\", function () {",
+                            "    pm.response.to.have.status(201);",
+                            "});",
+                            "if (pm.response.code === 201) {",
+                            "    pm.collectionVariables.set(\"taskId\", pm.response.json().id);",
+                            "}"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Get Project Tasks",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}/tasks"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Get Task by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/tasks/{{taskId}}"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"taskId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Filter Tasks",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}/tasks?status=todo"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Update Task",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/tasks/{{taskId}}",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"status\": \"in-progress\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 200\", function () {",
+                            "    pm.response.to.have.status(200);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"taskId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Invalid Task Status",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/tasks/{{taskId}}",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"status\": \"finished\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 400\", function () {",
+                            "    pm.response.to.have.status(400);",
+                            "});",
+                            "pm.test(\"Standard error response\", function () {",
+                            "    const data = pm.response.json();",
+                            "    pm.expect(data.error.code).to.be.a(\"string\");",
+                            "    pm.expect(data.error.message).to.be.a(\"string\");",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"taskId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Invalid Task Assignment",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}/tasks",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Invalid Task\",\n    \"description\": \"Testing validation\",\n    \"assignedTo\": 999,\n    \"deadline\": \"2027-01-10\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 400\", function () {",
+                            "    pm.response.to.have.status(400);",
+                            "});",
+                            "pm.test(\"Standard error response\", function () {",
+                            "    const data = pm.response.json();",
+                            "    pm.expect(data.error.code).to.be.a(\"string\");",
+                            "    pm.expect(data.error.message).to.be.a(\"string\");",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Delete Project with Tasks",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 409\", function () {",
+                            "    pm.response.to.have.status(409);",
+                            "});",
+                            "pm.test(\"Standard error response\", function () {",
+                            "    const data = pm.response.json();",
+                            "    pm.expect(data.error.code).to.be.a(\"string\");",
+                            "    pm.expect(data.error.message).to.be.a(\"string\");",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Delete Task",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/tasks/{{taskId}}"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 204\", function () {",
+                            "    pm.response.to.have.status(204);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"taskId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Get Deleted Task",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/tasks/{{taskId}}"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 404\", function () {",
+                            "    pm.response.to.have.status(404);",
+                            "});",
+                            "pm.test(\"Standard error response\", function () {",
+                            "    const data = pm.response.json();",
+                            "    pm.expect(data.error.code).to.be.a(\"string\");",
+                            "    pm.expect(data.error.message).to.be.a(\"string\");",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"taskId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Delete Project",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 204\", function () {",
+                            "    pm.response.to.have.status(204);",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Get Deleted Project",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/projects/{{projectId}}"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 404\", function () {",
+                            "    pm.response.to.have.status(404);",
+                            "});",
+                            "pm.test(\"Standard error response\", function () {",
+                            "    const data = pm.response.json();",
+                            "    pm.expect(data.error.code).to.be.a(\"string\");",
+                            "    pm.expect(data.error.message).to.be.a(\"string\");",
+                            "});"
+                        ]
+                    }
+                },
+                {
+                    "listen": "prerequest",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "if (!pm.collectionVariables.get(\"projectId\")) { pm.execution.skipRequest(); }"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Unknown Route",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{baseUrl}}/unknown"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"Status is 404\", function () {",
+                            "    pm.response.to.have.status(404);",
+                            "});",
+                            "pm.test(\"Standard error response\", function () {",
+                            "    const data = pm.response.json();",
+                            "    pm.expect(data.error.code).to.be.a(\"string\");",
+                            "    pm.expect(data.error.message).to.be.a(\"string\");",
+                            "});"
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
